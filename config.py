@@ -33,3 +33,16 @@ chatbase_config = ChatbaseConfig(
     token="b4567ace-fde5-4e9a-b1ec-e3db68448232",
     chatbot_id="Bf0Ads15J5ggxwM0w1jIz",
 )
+
+
+@dataclass
+class GoogleSheetConfig:
+    spreadsheet_id: str
+    sheet_name: str
+    credentials_file: str = "credentials.json"
+
+
+google_sheet_config = GoogleSheetConfig(
+    spreadsheet_id="1DGuhZ34cwe-cKYAtElfJbV8YKp7cJRU40QtIG4Zw4Uo",
+    sheet_name="contacts",
+)

@@ -1,8 +1,10 @@
 from abc import ABC, abstractmethod
 
+import gspread
 import httpx
+from google.oauth2.service_account import Credentials
 
-from config import ChatbaseConfig, WhatsAppConfig
+from config import ChatbaseConfig, GoogleSheetConfig, WhatsAppConfig
 
 
 # =============================================================================
@@ -99,3 +101,71 @@ class WhatsAppService(MessagingService):
             print("WEBHOOK VERIFIED")
             return challenge
         return None
+
+
+# =============================================================================
+# Google Sheet Service
+# =============================================================================
+class GoogleSheetService:
+    """Google Sheets service for managing contacts."""
+
+    SCOPES = [
+        "https://www.googleapis.com/auth/spreadsheets",
+        "https://www.googleapis.com/auth/drive",
+    ]
+
+    def __init__(self, config: GoogleSheetConfig):
+        self.config = config
+        self._sheet = None
+
+    def _get_sheet(self):
+        """Get the Google Sheet worksheet (lazy loading)."""
+        if self._sheet is None:
+            creds = Credentials.from_service_account_file(
+                self.config.credentials_file, scopes=self.SCOPES
+            )
+            client = gspread.authorize(creds)
+            spreadsheet = client.open_by_key(self.config.spreadsheet_id)
+            self._sheet = spreadsheet.worksheet(self.config.sheet_name)
+        return self._sheet
+
+    def _find_user_row(self, user_id: str) -> int | None:
+        """Find the row number for a user by ws_id. Returns None if not found."""
+        cell = self._get_sheet().find(str(user_id), in_column=1)
+        return cell.row if cell else None
+
+    def insert_or_append_user(self, user_id: str, username: str) -> bool:
+        """
+        Insert a new user if not exists.
+        If user exists (by ws_id), ignore and return False.
+        If user doesn't exist, create new row with (ws_id, ws_name, true) and return True.
+        """
+        if self._find_user_row(user_id) is not None:
+            return False
+
+        self._get_sheet().append_row([str(user_id), username, "true"])
+        return True
+
+    def can_be_reply(self, user_id: str) -> bool:
+        """
+        Check if auto_reply is true for the given user.
+        Returns False if user not found or auto_reply is not 'true'.
+        """
+        row_num = self._find_user_row(user_id)
+        if row_num is None:
+            return False
+
+        value = self._get_sheet().cell(row_num, 3).value
+        return str(value).lower() == "true"
+
+    def set_reply(self, user_id: str, value: bool) -> bool:
+        """
+        Set the auto_reply value for a user.
+        Returns True if successful, False if user not found.
+        """
+        row_num = self._find_user_row(user_id)
+        if row_num is None:
+            return False
+
+        self._get_sheet().update_cell(row_num, 3, "true" if value else "false")
+        return True
