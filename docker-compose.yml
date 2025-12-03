@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    image: whatsapp-bot
+    restart: always
+    container_name: whatsapp-bot
+    volumes:
+      - .:/app
+    ports:
+      - '11680:8000'
