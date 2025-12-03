@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    image: whatsapp-bot
+    restart: always
+    container_name: whatsapp-bot
+    environment:
+      # WhatsApp Configuration
+      WHATSAPP_VERIFY_TOKEN: your_verify_token
+      WHATSAPP_ACCESS_TOKEN: your_access_token
+      WHATSAPP_PHONE_NUMBER_ID: "your_phone_number_id"
+      # Chatbase Configuration
+      CHATBASE_TOKEN: your_chatbase_token
+      CHATBASE_CHATBOT_ID: your_chatbot_id
+      # Google Sheet Configuration
+      GOOGLE_SPREADSHEET_ID: your_spreadsheet_id
+      GOOGLE_SHEET_NAME: your_sheet_name
+    volumes:
+      - .:/app
+    ports:
+      - '11680:8000'

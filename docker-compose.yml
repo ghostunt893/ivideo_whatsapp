@@ -6,6 +6,17 @@ services:
     image: whatsapp-bot
     restart: always
     container_name: whatsapp-bot
+    environment:
+      # WhatsApp Configuration
+      WHATSAPP_VERIFY_TOKEN: 1CZT4R9TFsCTKV1Q8kBR9L00LcY6jwyo3QUzG
+      WHATSAPP_ACCESS_TOKEN: EAATuEvpZBSQ0BQLQJ83gVfV9lVORWlZBQD3oYvabcdVqHKsQLu9ZAFZAMKPZAji2gl4IbQN9egZApDepz4KPrTtfdEERJTZAsmS87Gj2x9GM7GbkZApADphi2F1yH2MrUQqFdHGqtoQtBJZBVpvrtSfYMyQ78ckt5fU7OEUJfxxltPdZAPgRDOrDgfjh4SUjw3fPeZBpQZDZD
+      WHATSAPP_PHONE_NUMBER_ID: "959567520567821"
+      # Chatbase Configuration
+      CHATBASE_TOKEN: b4567ace-fde5-4e9a-b1ec-e3db68448232
+      CHATBASE_CHATBOT_ID: Bf0Ads15J5ggxwM0w1jIz
+      # Google Sheet Configuration
+      GOOGLE_SPREADSHEET_ID: 1DGuhZ34cwe-cKYAtElfJbV8YKp7cJRU40QtIG4Zw4Uo
+      GOOGLE_SHEET_NAME: contacts
     volumes:
       - .:/app
     ports:

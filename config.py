@@ -1,3 +1,4 @@
+import os
 from dataclasses import dataclass
 
 
@@ -22,19 +23,6 @@ class ChatbaseConfig:
     stream: bool = False
 
 
-# Initialize configs
-whatsapp_config = WhatsAppConfig(
-    verify_token="1CZT4R9TFsCTKV1Q8kBR9L00LcY6jwyo3QUzG",
-    access_token="EAATuEvpZBSQ0BQLQJ83gVfV9lVORWlZBQD3oYvabcdVqHKsQLu9ZAFZAMKPZAji2gl4IbQN9egZApDepz4KPrTtfdEERJTZAsmS87Gj2x9GM7GbkZApADphi2F1yH2MrUQqFdHGqtoQtBJZBVpvrtSfYMyQ78ckt5fU7OEUJfxxltPdZAPgRDOrDgfjh4SUjw3fPeZBpQZDZD",
-    phone_number_id="959567520567821",
-)
-
-chatbase_config = ChatbaseConfig(
-    token="b4567ace-fde5-4e9a-b1ec-e3db68448232",
-    chatbot_id="Bf0Ads15J5ggxwM0w1jIz",
-)
-
-
 @dataclass
 class GoogleSheetConfig:
     spreadsheet_id: str
@@ -42,7 +30,19 @@ class GoogleSheetConfig:
     credentials_file: str = "credentials.json"
 
 
+# Initialize configs from environment variables
+whatsapp_config = WhatsAppConfig(
+    verify_token=os.environ["WHATSAPP_VERIFY_TOKEN"],
+    access_token=os.environ["WHATSAPP_ACCESS_TOKEN"],
+    phone_number_id=os.environ["WHATSAPP_PHONE_NUMBER_ID"],
+)
+
+chatbase_config = ChatbaseConfig(
+    token=os.environ["CHATBASE_TOKEN"],
+    chatbot_id=os.environ["CHATBASE_CHATBOT_ID"],
+)
+
 google_sheet_config = GoogleSheetConfig(
-    spreadsheet_id="1DGuhZ34cwe-cKYAtElfJbV8YKp7cJRU40QtIG4Zw4Uo",
-    sheet_name="contacts",
+    spreadsheet_id=os.environ["GOOGLE_SPREADSHEET_ID"],
+    sheet_name=os.environ["GOOGLE_SHEET_NAME"],
 )
