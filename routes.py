@@ -14,6 +14,7 @@ message_parser = WhatsAppMessageParser()
 ai_service = ChatbaseService(chatbase_config)
 whatsapp_service = WhatsAppService(whatsapp_config)
 message_handler = MessageHandler(ai_service, whatsapp_service)
+print(f"Whatsapp config: {whatsapp_config.verify_token}")
 
 
 @router.get("/")

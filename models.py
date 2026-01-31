@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -14,8 +16,8 @@ class UserMessage:
 
     @property
     def conversation_id(self) -> str:
-        """Get conversation ID (first 14 chars of wa_id or phone)."""
-        return (self.wa_id or self.sender_phone)[:14]
+        """Get conversation ID (first 12 chars of wa_id or phone)."""
+        return (self.wa_id or self.sender_phone)[:8]
 
     def log(self) -> None:
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")

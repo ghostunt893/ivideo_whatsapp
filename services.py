@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 
 import gspread
@@ -30,6 +32,7 @@ class ChatbaseService(AIService):
         self.config = config
 
     async def get_response(self, message: str, conversation_id: str) -> str | None:
+        print(f"Chatbase config: {self.config.token}")
         headers = {
             "Authorization": f"Bearer {self.config.token}",
             "Content-Type": "application/json",

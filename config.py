@@ -1,6 +1,11 @@
 import os
 from dataclasses import dataclass
 
+from dotenv import load_dotenv
+
+# Load environment variables from a local .env file for non-container runs.
+load_dotenv()
+
 
 @dataclass
 class WhatsAppConfig:
@@ -18,7 +23,7 @@ class WhatsAppConfig:
 class ChatbaseConfig:
     token: str
     chatbot_id: str
-    model: str = "gpt-4o"
+    model: str = "gpt-5"
     temperature: float = 0.1
     stream: bool = False
 
